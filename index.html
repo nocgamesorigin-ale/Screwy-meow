@@ -35,12 +35,12 @@ canvas{display:block;width:100%;height:100%;outline:0;touch-action:none;opacity:
 <script>
 const stage = document.getElementById('stage'), load = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), canvas = document.getElementById('unity-canvas');
 // Máy tính (màn ngang): khung 9:16 ở giữa. Điện thoại và máy tính bảng dọc: phủ kín, tối đa 3:4 như bản Unity đã thử.
-function fit() { const w = innerWidth, h = innerHeight; stage.style.height = h + 'px'; stage.style.width = Math.min(w, Math.round(h * (w > h ? .5625 : .75))) + 'px'; }
+function fit() { const w = innerWidth, h = innerHeight; stage.style.height = h + 'px'; stage.style.width = Math.min(w, Math.round(h * .5625)) + 'px'; }
 addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250)); fit();
 for (const e of ['contextmenu', 'gesturestart', 'dblclick']) document.addEventListener(e, x => x.preventDefault());
 function fail(t) { load.className = 'bad'; msg.textContent = t; }
 const cfg = {
-  dataUrl: 'Build/adc1e5b2b4f7b3d60ed81c45352fa6b3.data.unityweb', frameworkUrl: 'Build/8a37049658d296dc487e2f028e977e1f.framework.js.unityweb', codeUrl: 'Build/8496aade05585d77bf6461a403767c4c.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets',
+  dataUrl: 'Build/ad18e1fec670f6a4f8e7d3fb813b892f.data.unityweb', frameworkUrl: 'Build/8a37049658d296dc487e2f028e977e1f.framework.js.unityweb', codeUrl: 'Build/8496aade05585d77bf6461a403767c4c.wasm.unityweb', streamingAssetsUrl: 'StreamingAssets',
   companyName: "DefaultCompany", productName: "Screwy Meow (test)", productVersion: "1.0",
   devicePixelRatio: Math.min(devicePixelRatio || 1, 2), autoSyncPersistentDataPath: true,
   showBanner: (t, k) => { console[k === 'error' ? 'error' : 'warn'](t); if (k === 'error') fail('Something went wrong. Please reload the page.'); }
